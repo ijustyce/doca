@@ -2,7 +2,7 @@ ARG NODE_IMAGE=node:22-bookworm-slim
 FROM ${NODE_IMAGE} AS base
 
 WORKDIR /app
-ARG DOCA_NPM_REGISTRY=https://registry.npmjs.org
+ARG DOCA_NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/
 RUN npm install --global pnpm@11.25.0 --registry "${DOCA_NPM_REGISTRY}" \
     && pnpm config set registry "${DOCA_NPM_REGISTRY}"
 
@@ -10,7 +10,7 @@ FROM base AS build
 
 # better-sqlite3 may fall back to node-gyp when the platform's prebuilt
 # binary is unavailable. Keep the compiler only in this build stage.
-ARG DOCA_APT_MIRROR=deb.debian.org
+ARG DOCA_APT_MIRROR=mirrors.ustc.edu.cn
 RUN sed -i "s|deb.debian.org|${DOCA_APT_MIRROR}|g" /etc/apt/sources.list.d/debian.sources \
     && apt-get -o Acquire::Retries=5 update \
     && apt-get -o Acquire::Retries=5 install --yes --no-install-recommends ca-certificates \
@@ -81,8 +81,8 @@ ENV NODE_ENV=production \
     DOCA_FILE_STORES_JSON="{\"version\":1,\"stores\":{\"local\":{\"provider\":\"local\",\"root\":\"/data/storage\"}}}"
 
 COPY docker/pdf-requirements.txt /tmp/doca-pdf-requirements.txt
-ARG DOCA_APT_MIRROR=deb.debian.org
-ARG DOCA_PYPI_INDEX=https://pypi.org/simple
+ARG DOCA_APT_MIRROR=mirrors.ustc.edu.cn
+ARG DOCA_PYPI_INDEX=https://mirrors.ustc.edu.cn/pypi/simple
 RUN sed -i "s|deb.debian.org|${DOCA_APT_MIRROR}|g" /etc/apt/sources.list.d/debian.sources \
     && apt-get -o Acquire::Retries=5 update \
     && apt-get -o Acquire::Retries=5 install --yes --no-install-recommends ca-certificates \
