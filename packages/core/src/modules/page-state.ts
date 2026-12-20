@@ -5,10 +5,16 @@ import { isLocale } from "@doca/i18n";
 export type PageStateKey =
   | "ui.locale"
   | "ui.filesView"
+  | "ui.docPageWidth"
   | "ai.model";
 
 export function parsePageStateKey(key: string): PageStateKey | null {
-  if (key === "ui.locale" || key === "ui.filesView" || key === "ai.model")
+  if (
+    key === "ui.locale" ||
+    key === "ui.filesView" ||
+    key === "ui.docPageWidth" ||
+    key === "ai.model"
+  )
     return key;
   return null;
 }
@@ -21,6 +27,11 @@ export function normalizePageStateValue(key: PageStateKey, value: unknown): unkn
   if (key === "ui.filesView") {
     if (value !== "columns" && value !== "grid" && value !== "list")
       throw new Error("文件夹样式只能是分栏、图标或列表");
+    return value;
+  }
+  if (key === "ui.docPageWidth") {
+    if (value !== "a4" && value !== "a3" && value !== "fluid")
+      throw new Error("内容宽度只能是 A4、A3 或自适应");
     return value;
   }
   if (key === "ai.model") {

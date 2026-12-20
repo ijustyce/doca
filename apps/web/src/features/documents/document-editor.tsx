@@ -32,7 +32,6 @@ import {
   Suspense,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -262,7 +261,7 @@ function RichDocument({
     [peers, setPeers] = useState<{ id: string; display_name: string }[]>([]),
     [headings, setHeadings] = useState<DocumentHeading[]>([]),
     [outlineCollapsed, setOutlineCollapsed] = useState(false),
-    [commentsChoice, setCommentsChoice] = useState<boolean | null>(null),
+    [commentsChoice, setCommentsChoice] = useState(false),
     [availableWidth, setAvailableWidth] = useState(0),
     [liveInfo, setLiveInfo] = useState<HTMLElement | null>(null),
     [anchor, setAnchor] = useState<Anchor | null>(null),
@@ -344,7 +343,7 @@ function RichDocument({
   const outlineWanted = mobileEditor ? false : !outlineCollapsed;
   const laidOut = documentPageLayout(availableWidth, mobileEditor ? "fluid" : pageWidth, outlineWanted);
   const compact = !laidOut.commentsInline;
-  const commentsOpen = commentsChoice ?? (!compact && availableWidth > 0);
+  const commentsOpen = commentsChoice;
   // Beside the page the comments area is a column. A narrow pane without sideways
   // scrolling shows it as a sheet over the lower part of the page instead.
   const commentsSheet = fitPane && commentsOpen && compact && availableWidth > 0 && availableWidth < 720;
@@ -362,11 +361,6 @@ function RichDocument({
   const pageLayout = documentPageLayout(availableWidth, shownPageWidth, outlineWanted);
   useCommentPages(id, commentsOpen, detail.commentsNextCursor, loadMoreComments);
   const outlineInline = !mobileEditor && pageLayout.outlineInline && !outlineCollapsed;
-  // Determine the initial responsive state once. Later AI/viewport changes
-  // resize the existing sidebar rather than unmounting an in-progress draft.
-  useLayoutEffect(() => {
-    if (availableWidth > 0 && commentsChoice === null) setCommentsChoice(!compact);
-  }, [availableWidth, commentsChoice, compact]);
   const setCommentsOpen = (open: boolean) => {
     setCommentsChoice(open);
     if (!open) highlightComment(null);

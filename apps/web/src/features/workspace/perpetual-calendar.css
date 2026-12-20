@@ -1,0 +1,265 @@
+.modal.perpetual-calendar-dialog {
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  height: auto;
+  max-height: calc(100dvh - 48px);
+  padding: 24px;
+}
+.modal.perpetual-calendar-dialog > header {
+  margin: 0;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.modal.perpetual-calendar-dialog > header h2 {
+  margin: 0;
+  line-height: 1;
+}
+/* The shared .icon adds 7px padding on every side; drop it here so the
+   close glyph sits flush with the content box like the title on the left,
+   and the row hugs the top inset instead of inflating downward. */
+.modal.perpetual-calendar-dialog > header > button.icon {
+  padding: 0;
+}
+
+.perpetual-calendar * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.perpetual-calendar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 2px solid #4e6ef2;
+  display: flex;
+  height: 465px;
+  overflow: hidden;
+}
+
+.perpetual-calendar .container {
+  padding: 14px 12px 0;
+}
+
+.perpetual-calendar .bar {
+  position: relative;
+  display: flex;
+  height: 30px;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.perpetual-calendar .bar > div {
+  position: relative;
+  flex: 1;
+}
+
+.perpetual-calendar .bar .button {
+  position: absolute;
+  right: 0;
+  width: 68px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  background: #f5f5f6;
+  border: 0;
+  border-radius: 6px;
+  color: #333;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.perpetual-calendar .bar input,
+.perpetual-calendar .bar select {
+  border: 1px solid #d7d9e0;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 6px;
+  line-height: 1;
+  cursor: pointer;
+  position: relative;
+  background: #ffffff;
+  width: 80px;
+  margin-right: 6px;
+  text-align: center;
+}
+
+.perpetual-calendar .bar select {
+  appearance: none;
+}
+
+.perpetual-calendar ul,
+.perpetual-calendar ol {
+  list-style: none;
+  width: 448px;
+}
+
+.perpetual-calendar ul.head li {
+  float: left;
+  width: 64px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.perpetual-calendar ul.body ol li {
+  float: left;
+  width: 64px;
+  position: relative;
+  height: 60px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.perpetual-calendar ul.body ol li .inner {
+  padding: 4px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+}
+
+.perpetual-calendar ul.body ol li .inner b {
+  display: block;
+  font-weight: normal;
+  height: 22px;
+  font-size: 18px;
+  color: #000;
+}
+
+.perpetual-calendar ul.body ol li .inner i {
+  display: block;
+  font-style: normal;
+  color: #333;
+  font-size: 12px;
+}
+
+.perpetual-calendar ul.body ol li .inner u {
+  position: absolute;
+  text-decoration: none;
+  right: 7px;
+  top: 7px;
+  color: #626675;
+  font-size: 12px;
+  line-height: 12px;
+}
+
+.perpetual-calendar ul.body ol li.other {
+  opacity: 0.4;
+}
+
+.perpetual-calendar ul.body ol li:hover .inner,
+.perpetual-calendar ul.body ol li.selected .inner {
+  border: 2px solid #bdbfc8;
+}
+
+.perpetual-calendar ul.body ol li.holiday .inner {
+  background: #f5f5f6;
+}
+
+.perpetual-calendar ul.body ol li.holiday.rest .inner {
+  background: #fde3e4;
+}
+
+.perpetual-calendar ul.body ol li.rest .inner b,
+.perpetual-calendar ul.body ol li.rest .inner u {
+  color: #f73131;
+}
+
+.perpetual-calendar ul.body ol li.today .inner {
+  border: 2px solid #4e6ef2 !important;
+}
+
+.perpetual-calendar .side {
+  background: #4e6ef2;
+  width: 120px;
+  flex: none;
+  color: #fff;
+  padding: 0 8px;
+}
+
+.perpetual-calendar .side .ymd {
+  line-height: 45px;
+  font-size: 13px;
+}
+
+.perpetual-calendar .side .day {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  line-height: 80px;
+  font-size: 52px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+}
+
+.perpetual-calendar .side .lunar {
+  margin-top: 6px;
+}
+
+.perpetual-calendar .side .lunar div {
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.perpetual-calendar .side .festival {
+  position: relative;
+  margin-top: 13px;
+  padding-left: 8px;
+  padding-right: 6px;
+  text-align: justify;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.perpetual-calendar .side .festival::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.perpetual-calendar .side .yiji {
+  position: relative;
+  margin: 12px -8px 0;
+  padding: 12px 8px 0;
+  background: rgba(255, 255, 255, 0.15);
+  height: 80%;
+}
+
+.perpetual-calendar .side .yiji .yi {
+  float: left;
+  width: 50%;
+}
+
+.perpetual-calendar .side .yiji .yi div {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.perpetual-calendar .side .yiji .ji {
+  float: right;
+  width: 50%;
+}
+
+.perpetual-calendar .side .yiji .ji div {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.perpetual-calendar .side .yiji b {
+  display: block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  margin: 0 auto;
+  font-style: normal;
+  font-size: 24px;
+  color: #fff;
+}

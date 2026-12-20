@@ -1,6 +1,5 @@
 .workspace-home {
   width: 100%;
-  max-width: 1320px;
   box-sizing: border-box;
   min-width: 0;
   margin: 0 auto;
@@ -28,7 +27,7 @@
 }
 .workspace-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -205,3 +204,15 @@
 .workspace-glyph-file { --glyph-ink: light-dark(#6084a8, var(--doca-dark-blue, #9db3ff)); }
 
 .workspace-glyph-plugin { --glyph-ink: light-dark(#6084a8, var(--doca-dark-blue, #9db3ff)); }
+
+.workspace-welcome .workspace-date-trigger {
+  cursor: pointer;
+  border-radius: 6px;
+}
+.workspace-welcome .workspace-date-trigger:hover {
+  text-decoration: underline;
+}
+.workspace-welcome .workspace-date-trigger:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

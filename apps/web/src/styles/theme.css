@@ -500,15 +500,6 @@ textarea:where(:not([data-aidcanvas] *)) {
 .stat-card span {
   color: var(--text-secondary);
 }
-.like-area button {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-.like-area button.liked {
-  background: light-dark(#edf2ff, var(--doca-dark-blue-bg, #263653));
-  border-color: var(--brand);
-  color: var(--brand);
-}
 .comment {
   background: light-dark(#f5f6f7, var(--doca-dark-raised, #22252a));
 }

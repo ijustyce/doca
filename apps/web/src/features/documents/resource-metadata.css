@@ -26,13 +26,6 @@
   background: light-dark(#edf8f1, var(--doca-dark-raised, #22252a));
   border-color: light-dark(#d8eddf, var(--doca-dark-line, #3b4048));
 }
-.document-name-line > .resource-access-tag,
-.resource-title-line > .resource-access-tag {
-  font-size: 11px;
-  line-height: 16px;
-  padding-inline: 4px;
-  border-radius: 3px;
-}
 .resource-title-line {
   display: flex;
   align-items: center;

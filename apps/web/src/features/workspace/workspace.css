@@ -380,6 +380,7 @@
   gap: 28px;
   border-bottom: 1px solid light-dark(#e5e8ed, var(--doca-dark-subtle, #30343b));
   margin: 4px 0 0;
+  padding-left: 16px;
 }
 .home-tabs button {
   padding: 14px 0;

@@ -2852,6 +2852,7 @@ export const en = {
   "settings.density": "List density",
   "settings.density.comfortable": "Comfortable",
   "settings.density.compact": "Compact",
+  "settings.pageWidth": "Page width",
   "settings.sort": "Default sort",
   "settings.sort.updated": "Date modified",
   "settings.sort.created": "Date created",
@@ -3296,12 +3297,6 @@ export const en = {
   "shell.access.public": "Public",
   "shell.access.signedIn": "Signed-in people",
   "shell.access.invited": "Invited people",
-  "shell.like": "Like",
-  "shell.unlike": "Unlike",
-  "shell.likes": "{count} people found this helpful",
-  "shell.likes.one": "{count} person found this helpful",
-  "shell.likes.other": "{count} people found this helpful",
-  "shell.likePrompt": "Like this if it helped",
   "shell.pageComments": "Comments",
   "shell.moreComments": "Load more comments",
   "shell.laterComments": "Load later comments",
@@ -3524,8 +3519,6 @@ export const en = {
     "Document files up to 25 MB. Images inside a PDF stay within the 20 MB asset limit.",
   "create.fileLimit": "Files up to 10 MB.",
   "create.readFailed": "Couldn’t read the file",
-  "doc.likePeople": "People who liked this · {count}",
-  "doc.likePeopleAll": "See all {count} people who liked this",
   "create.newOnly":
     "This creates a new document and does not replace existing content.",
   "import.presentation.desc":
@@ -4327,6 +4320,10 @@ export const en = {
     "The PDF renderer is unavailable. Install WeasyPrint or configure DOCA_PDF_PYTHON.",
   "pdf.invalidRequest": "Invalid PDF rendering request",
   "pdf.unsupportedFormat": "PDF export is unavailable for this document type",
+  "calendar.title": "Perpetual calendar",
+  "calendar.backToToday": "Back to today",
+  "calendar.holidayPlaceholder": "Holiday schedule",
+  "calendar.year": "Year",
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -182,6 +182,7 @@ export const TOOL_EXAMPLES: Record<string, Record<string, unknown>[]> = {
     { action: "get", key: "ui.filesView" },
     { action: "set", key: "ui.filesView", value: "list" },
     { action: "set", key: "ui.locale", value: "en" },
+    { action: "set", key: "ui.docPageWidth", value: "a3" },
     { action: "set", key: "ai.model", value: "model-id" },
   ],
   document_read: [

@@ -5352,7 +5352,7 @@ export function createAIRunner(
         id: "page_state",
         ...withCallExamples(
           "page_state",
-          `读取或更新用户的页面状态。可改 ui.locale（${locales.join("、")}）、ui.filesView（columns、grid 或 list）、ai.model（模型 id）。`,
+          `读取或更新用户的页面状态。可改 ui.locale（${locales.join("、")}）、ui.filesView（columns、grid 或 list）、ui.docPageWidth（a4、a3 或 fluid）、ai.model（模型 id）。`,
         ),
         inputSchema: z.object({
           action: z.enum(["get", "set"]),

@@ -3,7 +3,6 @@ import { BrowserClipperConnect } from "@web/features/browser-clipper/browser-cli
 import { DesktopConnect } from "@web/features/auth/desktop-connect.js";
 import { BrowserClipperSettings } from "@web/features/browser-clipper/browser-clipper-settings.js";
 import { McpSettings } from "@web/features/mcp/mcp-settings.js";
-import { ResourceAccessTag } from "@web/features/documents/resource-access-tag.js";
 import { TitleInput } from "@web/features/documents/title-input.js";
 import { PluginExtensionHost, PluginSlot } from "@web/plugins/extensions.js";
 import { PluginPageHeader } from "@web/plugins/page-header.js";
@@ -86,7 +85,7 @@ import { splitTitleIcon } from "@web/shared/utils/resource-title.js";
 import { loadWebPlugins } from "@web/plugins/load.js";
 import { clearDocumentStartupCache, invalidateStartupIdentity, readStartupSession, startupSessionKey } from "@web/shared/document-startup-cache.js";
 import { cacheOfflineDocument, catalogTime, forgetOfflineDocument, readOfflineDocument } from "@web/features/documents/offline-document-catalog.js";
-import { Plus, Search, Users, Settings, Bell, ShieldCheck, ThumbsUp, LogOut, FolderOpen, FolderSymlink, ArrowLeft, PanelLeft, LockKeyhole, UserRound, BookOpenCheck, WifiOff, Upload, BookOpen, LayoutGrid, ListTree } from "lucide-react";
+import { Plus, Search, Users, Settings, Bell, ShieldCheck, LogOut, FolderOpen, FolderSymlink, ArrowLeft, PanelLeft, LockKeyhole, UserRound, BookOpenCheck, WifiOff, Upload, BookOpen, LayoutGrid, ListTree } from "lucide-react";
 import {
   api,
   roleRank,
@@ -125,7 +124,6 @@ import {
   CreatePopover,
   DocumentMore,
   LastEdited,
-  LikePeople,
   relativeTime,
   useDismissMenus,
 } from "@web/features/documents/document-experience.js";
@@ -1714,7 +1712,6 @@ function WorkspaceApp() {
                     <strong title={headerTitle}>{headerTitle}</strong>
                   )}
                 </div>
-                {resourceId && detail?.resource.id === resourceId && detail.resource.kind === "document" && <ResourceAccessTag state={detail.resource.access_state} />}
                 {resourceId &&
                   detail &&
                   detail.resource.kind === "document" &&
@@ -2154,29 +2151,6 @@ function Comments({
   return (
     <section className="discussion">
       <DocumentReferences id={r.id} />
-      <div className="like-area">
-        <button
-          className={detail.liked ? "liked" : ""}
-          disabled={!user || busy}
-          aria-label={detail.liked ? t("shell.unlike") : t("shell.like")}
-          onClick={() =>
-            void act(() =>
-              api(`/resources/${r.id}/reaction`, "PUT", {
-                kind: "like",
-                enabled: !detail.liked,
-              }),
-            )
-          }
-        >
-          <ThumbsUp size={26} />
-        </button>
-        <p>
-          {detail.likes
-            ? t("shell.likes", { count: detail.likes })
-            : t("shell.likePrompt")}
-        </p>
-        <LikePeople detail={detail} />
-      </div>
       <h2>
         {t("shell.pageComments")}{" "}
         <small>{detail.comments.filter((c) => !c.deleted_at).length}</small>

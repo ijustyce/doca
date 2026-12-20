@@ -92,6 +92,7 @@
     "kysely": "^0.29.5",
     "lodash-es": "4.17.21",
     "lucide-react": "^1.41.0",
+    "lunar-javascript": "^1.7.9",
     "mdast-util-from-markdown": "2.0.3",
     "mermaid": "11.17.2",
     "openid-client": "^6.8.8",
@@ -122,8 +123,8 @@
     "@vitejs/plugin-react": "^6.1.1",
     "playwright-core": "1.62.1",
     "prettier": "^3.9.6",
-    "typescript": "^5.9.3",
     "tsx": "^4.23.13",
+    "typescript": "^5.9.3",
     "vite": "^8.2.2",
     "vitest": "^4.1.11"
   }

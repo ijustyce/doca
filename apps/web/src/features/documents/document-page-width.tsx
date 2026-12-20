@@ -6,6 +6,13 @@ import {
   parseDocumentPageWidth,
   type DocumentPageWidth,
 } from "@web/features/documents/document-page-layout.js";
+import {
+  readPreferredPageWidth,
+  readStoredPageWidth,
+  rememberLocalPageWidth,
+  rememberPageWidthChoice,
+  usePageWidthChoiceEvents,
+} from "@web/features/documents/document-page-width-preference.js";
 import { api, roleRank, type Resource } from "@web/shared/api.js";
 import { useI18n } from "@web/shared/i18n.js";
 import type { MessageKey } from "@doca/i18n";
@@ -29,16 +36,37 @@ export function useDocumentPageWidth(
   saved?: () => void,
 ) {
   const [mode, setMode] = useState<DocumentPageWidth>(() =>
-    parseDocumentPageWidth(resource.page_width ?? null),
+    readStoredPageWidth() ?? parseDocumentPageWidth(resource.page_width ?? null),
   );
   const version = useRef(resource.version);
+  // A choice made in this editor outranks a preference load already in flight.
+  const explicit = useRef(false);
   useEffect(() => {
-    setMode(parseDocumentPageWidth(resource.page_width ?? null));
+    setMode(
+      readStoredPageWidth() ?? parseDocumentPageWidth(resource.page_width ?? null),
+    );
     version.current = resource.version;
   }, [resource.id, resource.page_width, resource.version]);
+  useEffect(() => {
+    let active = true;
+    // The account preference remembers the last choice across devices; the
+    // document value stays as the fallback until one exists.
+    void readPreferredPageWidth()
+      .then((value) => {
+        if (!active || !value || explicit.current) return;
+        rememberLocalPageWidth(value);
+        setMode(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+  usePageWidthChoiceEvents(setMode);
   const change = (value: DocumentPageWidth) => {
     if (!canEdit || value === mode) return;
     const previous = mode;
+    explicit.current = true;
     setMode(value);
     void api<{ version: number; pageWidth: DocumentPageWidth }>(
       `/resources/${resource.id}/page-width`,
@@ -48,6 +76,7 @@ export function useDocumentPageWidth(
       .then((latest) => {
         version.current = latest.version;
         setMode(latest.pageWidth);
+        rememberPageWidthChoice(latest.pageWidth);
         saved?.();
       })
       .catch(() => setMode(previous));

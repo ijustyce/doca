@@ -691,25 +691,6 @@ small {
   margin: 0 auto;
   padding: 0 55px 70px;
 }
-.like-area {
-  text-align: center;
-  padding: 30px 0 65px;
-}
-.like-area button {
-  border: 1px solid light-dark(#6489cb, var(--doca-dark-blue-line, #556f9c));
-  color: light-dark(#6489cb, var(--doca-dark-blue, #9db3ff));
-  border-radius: 50%;
-  width: 58px;
-  height: 58px;
-}
-.like-area .liked {
-  background: light-dark(#eaf1ff, var(--doca-dark-blue-bg, #263653));
-}
-.like-area p {
-  font-size: 11px;
-  color: light-dark(#a0aabc, var(--doca-dark-muted, #a3aab7));
-  margin: 12px;
-}
 .discussion > h2 {
   padding-bottom: 14px;
   border-bottom: 1px solid light-dark(#e4e9f0, var(--doca-dark-subtle, #30343b));

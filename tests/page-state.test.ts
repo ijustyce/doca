@@ -7,3 +7,11 @@ it("keeps supported UI preferences and rejects removed note state", () => {
   expect(normalizePageStateValue("ui.filesView", "list")).toBe("list");
   expect(() => normalizePageStateValue("ui.filesView", "invalid")).toThrow();
 });
+it("validates the remembered document page width", () => {
+  expect(parsePageStateKey("ui.docPageWidth")).toBe("ui.docPageWidth");
+  expect(normalizePageStateValue("ui.docPageWidth", "a4")).toBe("a4");
+  expect(normalizePageStateValue("ui.docPageWidth", "a3")).toBe("a3");
+  expect(normalizePageStateValue("ui.docPageWidth", "fluid")).toBe("fluid");
+  expect(() => normalizePageStateValue("ui.docPageWidth", "a2")).toThrow();
+  expect(() => normalizePageStateValue("ui.docPageWidth", 4)).toThrow();
+});

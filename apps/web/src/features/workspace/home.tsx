@@ -1,7 +1,6 @@
-import { ResourceAccessTag } from "@web/features/documents/resource-access-tag.js";
 import { splitTitleIcon } from "@web/shared/utils/resource-title.js";
 import { PluginSlot } from "@web/plugins/extensions.js";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -11,11 +10,9 @@ import {
   MessageSquare,
   CheckSquare,
   Clock3,
-  ListTodo,
-  Sparkles,
   FolderOpen,
-  RefreshCw,
 } from "lucide-react";
+import { Solar } from "lunar-javascript";
 import { api } from "@web/shared/api.js";
 import { useI18n } from "@web/shared/i18n.js";
 import { bilingualLocale, htmlLang } from "@doca/i18n";
@@ -23,6 +20,8 @@ import { CollectionAction } from "@web/features/discovery/collection-action.js";
 import { listTime } from "@web/shared/utils/list-time.js";
 import type { WorkspaceActivityPage } from "@core/modules/workspace/plugin-activity.js";
 import { FileIcon } from "@web/features/documents/document-controls.js";
+import { Dialog } from "@web/features/documents/dialogs.js";
+import { PerpetualCalendar } from "@web/features/workspace/perpetual-calendar.js";
 import "./home.css";
 
 const activityIcons = {
@@ -63,6 +62,19 @@ export function WorkspaceHome({ name }: { name: string }) {
   const [revision, setRevision] = useState(0);
   const [error, setError] = useState("");
   const [overviewError, setOverviewError] = useState("");
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const dateText = useMemo(() => {
+    const now = new Date();
+    const lunar = Solar.fromDate(now).getLunar();
+    return [
+      now.toLocaleDateString(htmlLang(locale), {
+        month: "long",
+        day: "numeric",
+      }),
+      now.toLocaleDateString(htmlLang(locale), { weekday: "long" }),
+      `${lunar.getYearInGanZhi()}年${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
+    ].join(" · ");
+  }, [locale]);
   useEffect(() => {
     let active = true;
     setOverviewError("");
@@ -109,26 +121,23 @@ export function WorkspaceHome({ name }: { name: string }) {
     <section className="workspace-home">
       <header className="workspace-welcome">
         <div>
-          <p>
-            {new Date().toLocaleDateString(htmlLang(locale), {
-              month: "long",
-              day: "numeric",
-              weekday: "long",
-            })}
-          </p>
           <h1>{t("workspace.greeting", { name })}</h1>
-          <span>{t("workspace.welcome")}</span>
+          <span
+            className="workspace-date-trigger"
+            role="button"
+            tabIndex={0}
+            aria-haspopup="dialog"
+            onClick={() => setCalendarOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setCalendarOpen(true);
+              }
+            }}
+          >
+            {dateText}
+          </span>
         </div>
-        <button
-          className="icon"
-          aria-label={t("workspace.refresh")}
-          onClick={() => {
-            setPages([null]);
-            setRevision((n) => n + 1);
-          }}
-        >
-          <RefreshCw size={18} />
-        </button>
       </header>
       <PluginSlot slot="home.actions" scope="home" />
       <PluginSlot slot="home.cards" scope="home" />
@@ -141,26 +150,24 @@ export function WorkspaceHome({ name }: { name: string }) {
             </h2>
           </header>
           <div className="home-tabs" role="tablist">
-            {["", "document", "library", "folder", "file"].map(
-              (k) => (
-                <button
-                  key={k}
-                  role="tab"
-                  aria-selected={kind === k}
-                  className={kind === k ? "active" : ""}
-                  onClick={() => {
-                    setKind(k);
-                    setPages([null]);
-                  }}
-                >
-                  {t(
-                    k
-                      ? (`workspace.kind.${k}` as Parameters<typeof t>[0])
-                      : "workspace.all",
-                  )}
-                </button>
-              ),
-            )}
+            {["", "document", "library", "folder", "file"].map((k) => (
+              <button
+                key={k}
+                role="tab"
+                aria-selected={kind === k}
+                className={kind === k ? "active" : ""}
+                onClick={() => {
+                  setKind(k);
+                  setPages([null]);
+                }}
+              >
+                {t(
+                  k
+                    ? (`workspace.kind.${k}` as Parameters<typeof t>[0])
+                    : "workspace.all",
+                )}
+              </button>
+            ))}
             {sources.map((source) => (
               <button
                 key={source.id}
@@ -194,8 +201,8 @@ export function WorkspaceHome({ name }: { name: string }) {
                   : item.kind === "library"
                     ? BookOpen
                     : item.kind === "folder"
-                        ? FolderOpen
-                        : File;
+                      ? FolderOpen
+                      : File;
               return (
                 <div
                   key={JSON.stringify([
@@ -203,8 +210,15 @@ export function WorkspaceHome({ name }: { name: string }) {
                     item.id,
                   ])}
                 >
-                  {(item.kind === "library" || (item.kind === "document" && item.format !== null)) ? (
-                    <FileIcon r={{ kind: item.kind, format: item.format, title: item.title }} />
+                  {item.kind === "library" ||
+                  (item.kind === "document" && item.format !== null) ? (
+                    <FileIcon
+                      r={{
+                        kind: item.kind,
+                        format: item.format,
+                        title: item.title,
+                      }}
+                    />
                   ) : (
                     <span
                       className={`file-glyph workspace-glyph-${item.kind}`}
@@ -214,7 +228,13 @@ export function WorkspaceHome({ name }: { name: string }) {
                     </span>
                   )}
                   <a href={item.href}>
-                    <div className="resource-title-line"><strong title={item.title}>{item.kind === "document" || item.kind === "library" ? splitTitleIcon(item.title).text : item.title}</strong>{item.kind === "document" && <ResourceAccessTag state={item.access_state} />}</div>
+                    <div className="resource-title-line">
+                      <strong title={item.title}>
+                        {item.kind === "document" || item.kind === "library"
+                          ? splitTitleIcon(item.title).text
+                          : item.title}
+                      </strong>
+                    </div>
                     <small>
                       <span>
                         {item.kind === "document" && item.format !== null
@@ -277,64 +297,16 @@ export function WorkspaceHome({ name }: { name: string }) {
             </footer>
           )}
         </section>
-        <aside>
-          <a className="workspace-ai" href="#/ai">
-            <Sparkles size={24} />
-            <h2>{t("nav.assistant")}</h2>
-            <p>{t("workspace.aiHint")}</p>
-            <ArrowUpRight size={20} />
-          </a>
-          <section className="workspace-panel workspace-todos">
-            <header>
-              <h2>
-                <ListTodo size={18} />
-                {t("workspace.pending")}
-              </h2>
-            </header>
-            {overviewError && <p role="alert">{overviewError}</p>}
-            {!overview && !overviewError && <p>{t("common.loading")}</p>}
-            {overview?.todos.map((group) => (
-              <div key={group.kind}>
-                <h3>
-                  {t(
-                    group.kind === "tickets"
-                      ? "workspace.tickets"
-                      : "books.humanTasks",
-                  )}{" "}
-                  <span>
-                    {group.status === "ready"
-                      ? `${group.items.length}${group.more ? "+" : ""}`
-                      : "—"}
-                  </span>
-                </h3>
-                {group.status === "error" ? (
-                  <p role="alert">{t("workspace.todoError")}</p>
-                ) : group.items.length === 0 ? (
-                  <p className="subtle">{t("workspace.noTodos")}</p>
-                ) : (
-                  group.items.slice(0, 5).map((item) => (
-                    <a key={item.id} href={item.href}>
-                      <span>{item.title}</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ))
-                )}
-                {group.items.length > 5 && (
-                  <a
-                    href={
-                      group.kind === "tickets"
-                        ? "#/tickets"
-                        : "#/knowledge-books/tasks"
-                    }
-                  >
-                    {t("workspace.viewMore")}
-                  </a>
-                )}
-              </div>
-            ))}
-          </section>
-        </aside>
       </div>
+      {calendarOpen && (
+        <Dialog
+          className="perpetual-calendar-dialog"
+          title={t("calendar.title")}
+          close={() => setCalendarOpen(false)}
+        >
+          <PerpetualCalendar />
+        </Dialog>
+      )}
     </section>
   );
 }

@@ -5,7 +5,15 @@ import {
   type FeedbackTone,
 } from "@web/shared/components/feedback.js";
 import { Select } from "@web/shared/components/select.js";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  readPreferredPageWidth,
+  readStoredPageWidth,
+  rememberLocalPageWidth,
+  rememberPageWidthChoice,
+  usePageWidthChoiceEvents,
+} from "@web/features/documents/document-page-width-preference.js";
+import type { DocumentPageWidth } from "@web/features/documents/document-page-layout.js";
 import { Pencil, Camera } from "lucide-react";
 import {
   api,
@@ -309,6 +317,24 @@ export function PersonalSettings({
     [busy, setBusy] = useState(false);
   const saving = useRef(false);
   const p = pending ?? me.preferences;
+  // Page width lives in page state, not in the server preferences object, so
+  // it keeps its own read/remember path shared with the editor menu.
+  const [pageWidth, setPageWidth] = useState<DocumentPageWidth>(
+    () => readStoredPageWidth() ?? "a4",
+  );
+  useEffect(() => {
+    let active = true;
+    void readPreferredPageWidth().then((value) => {
+      if (active && value) {
+        rememberLocalPageWidth(value);
+        setPageWidth(value);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  usePageWidthChoiceEvents(setPageWidth);
   async function update(next: typeof p) {
     if (saving.current) return;
     saving.current = true;
@@ -398,6 +424,21 @@ export function PersonalSettings({
               {t("settings.density.comfortable")}
             </option>
             <option value="compact">{t("settings.density.compact")}</option>
+          </Select>
+        </label>
+        <label>
+          {t("settings.pageWidth")}
+          <Select
+            value={pageWidth}
+            onChange={(e) => {
+              const value = e.target.value as DocumentPageWidth;
+              setPageWidth(value);
+              rememberPageWidthChoice(value);
+            }}
+          >
+            <option value="a4">{t("doc.width.a4")}</option>
+            <option value="a3">{t("doc.width.a3")}</option>
+            <option value="fluid">{t("doc.width.fluid")}</option>
           </Select>
         </label>
         <label>
